@@ -55,4 +55,9 @@ public class Usuario {
     public List<Livro> getLivrosEmprestados() {
         return new ArrayList<>(livrosEmprestados);
     }
+
+    @Override
+    public String toString() {
+        return nome + " - " + matricula + " - ";
+    }
 }
