@@ -76,7 +76,7 @@ public class Biblioteca {
         if (livro.isEmprestado()) {
             return false;
         }
-        if (usuario.getLivrosEmprestados().size() >= Usuario.LIMITE_EMPRESTIMOS) {
+        if (usuario.getLivrosEmprestados().size() >= usuario.getLimiteEmprestimos()) {
             return false;
         }
         if (!usuario.pegarEmprestado(livro)) {

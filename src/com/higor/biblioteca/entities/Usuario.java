@@ -25,7 +25,7 @@ public class Usuario {
     }
 
     public boolean pegarEmprestado(Livro livro) {
-        if (livrosEmprestados.size() >= LIMITE_EMPRESTIMOS) {
+        if (livrosEmprestados.size() >= getLimiteEmprestimos()) {
             return false;
         }
         if (!livro.emprestar()) {
@@ -43,7 +43,6 @@ public class Usuario {
         return true;
     }
 
-
     public String getNome() {
         return nome;
     }
@@ -54,6 +53,10 @@ public class Usuario {
 
     public List<Livro> getLivrosEmprestados() {
         return new ArrayList<>(livrosEmprestados);
+    }
+
+    public int getLimiteEmprestimos() {
+        return LIMITE_EMPRESTIMOS;
     }
 
     @Override
