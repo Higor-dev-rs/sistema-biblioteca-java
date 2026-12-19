@@ -1,11 +1,25 @@
 package com.higor.biblioteca.entities;
 
+import java.util.Objects;
+
 public class Livro {
     private String titulo;
     private String autor;
     private int ano;
     private String isbn;
     private boolean emprestado;
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Livro livro = (Livro) o;
+        return Objects.equals(isbn, livro.isbn);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(isbn);
+    }
 
     public Livro (String titulo, String autor, int ano, String isbn) {
 

@@ -19,12 +19,16 @@ public class Biblioteca {
         this.emprestimos = new ArrayList<>();
     }
 
-    public void cadastrarLivro(Livro livro) {
+    public boolean cadastrarLivro(Livro livro) {
+        if (livros.contains(livro)) {
+            return false;
+        }
         livros.add(livro);
+        return true;
     }
 
-    public void cadastrarUsuario(Usuario usuario) {
-        usuarios.add(usuario);
+    public boolean cadastrarUsuario(Usuario usuario) {
+        return usuarios.add(usuario);
     }
 
     public List<Livro> getLivros() {
