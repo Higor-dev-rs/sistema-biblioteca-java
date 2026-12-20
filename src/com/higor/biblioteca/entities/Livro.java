@@ -11,7 +11,7 @@ public class Livro {
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
+        if (!(o instanceof Livro)) return false;
         Livro livro = (Livro) o;
         return Objects.equals(isbn, livro.isbn);
     }

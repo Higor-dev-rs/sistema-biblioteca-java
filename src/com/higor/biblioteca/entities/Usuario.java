@@ -2,6 +2,7 @@ package com.higor.biblioteca.entities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Usuario {
     public static final int LIMITE_EMPRESTIMOS = 3;
@@ -9,6 +10,18 @@ public class Usuario {
     private String nome;
     private String matricula;
     private List<Livro> livrosEmprestados;
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Usuario)) return false;
+        Usuario usuario = (Usuario) o;
+        return Objects.equals(matricula, usuario.matricula);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(matricula);
+    }
 
     public Usuario(String nome, String matricula) {
 

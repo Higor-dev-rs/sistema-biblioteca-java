@@ -28,7 +28,11 @@ public class Biblioteca {
     }
 
     public boolean cadastrarUsuario(Usuario usuario) {
-        return usuarios.add(usuario);
+        if (usuarios.contains(usuario)) {
+            return false;
+        }
+        usuarios.add(usuario);
+        return true;
     }
 
     public List<Livro> getLivros() {
