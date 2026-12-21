@@ -6,16 +6,18 @@ import com.higor.biblioteca.entities.Usuario;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Biblioteca {
-    private List<Livro> livros;
-    private List<Usuario> usuarios;
+    private Set<Livro> livros;
+    private Set<Usuario> usuarios;
     private List<Emprestimo> emprestimos;
 
     public Biblioteca() {
-        this.livros = new ArrayList<>();
-        this.usuarios = new ArrayList<>();
+        this.livros = new HashSet<>();
+        this.usuarios = new HashSet<>();
         this.emprestimos = new ArrayList<>();
     }
 
