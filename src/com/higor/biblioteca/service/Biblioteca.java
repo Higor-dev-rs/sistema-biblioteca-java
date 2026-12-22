@@ -5,28 +5,24 @@ import com.higor.biblioteca.entities.Livro;
 import com.higor.biblioteca.entities.Usuario;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class Biblioteca {
-    private Set<Livro> livros;
+    private Map<String, Livro> livros;
     private Set<Usuario> usuarios;
     private List<Emprestimo> emprestimos;
 
     public Biblioteca() {
-        this.livros = new HashSet<>();
+        this.livros = new HashMap<>();
         this.usuarios = new HashSet<>();
         this.emprestimos = new ArrayList<>();
     }
 
     public boolean cadastrarLivro(Livro livro) {
-        if (livros.contains(livro)) {
+        if (livro == null || livro.getIsbn() == null) {
             return false;
         }
-        livros.add(livro);
-        return true;
+        return livros.putIfAbsent(livro.getIsbn(), livro) == null;
     }
 
     public boolean cadastrarUsuario(Usuario usuario) {
@@ -38,7 +34,7 @@ public class Biblioteca {
     }
 
     public List<Livro> getLivros() {
-        return new ArrayList<>(this.livros);
+        return new ArrayList<>(livros.values());
     }
 
     public List<Usuario> getUsuarios() {
@@ -50,7 +46,7 @@ public class Biblioteca {
     }
 
     public Livro buscarPorTitulo(String titulo) {
-        for (Livro livro : livros) {
+        for (Livro livro : livros.values()) {
             if (!livro.getTitulo().equals(titulo)) {
                 continue;
             }
@@ -70,7 +66,7 @@ public class Biblioteca {
     }
 
     public Livro buscarPorAutor(String autor) {
-        for (Livro livro : livros) {
+        for (Livro livro : livros.values()) {
             if (!livro.getAutor().equals(autor)) {
                 continue;
             }
@@ -80,7 +76,10 @@ public class Biblioteca {
     }
 
     public boolean realizarEmprestimo(Livro livro, Usuario usuario) {
-        if (!livros.contains(livro) || !usuarios.contains(usuario)) {
+        if (livro == null || usuario == null) {
+            return false;
+        }
+        if (!livros.containsKey(livro.getIsbn()) || !usuarios.contains(usuario)) {
             return false;
         }
         if (livro.isEmprestado()) {
@@ -98,7 +97,10 @@ public class Biblioteca {
     }
     
     public boolean realizarDevolucao(Livro livro, Usuario usuario) {
-        if (!livros.contains(livro) || !usuarios.contains(usuario)) {
+        if (livro == null || usuario == null) {
+            return false;
+        }
+        if (!livros.containsKey(livro.getIsbn()) || !usuarios.contains(usuario)) {
             return false;
         }
         if (!livro.isEmprestado()) {
@@ -108,5 +110,9 @@ public class Biblioteca {
             return false;
         }
         return true;
+    }
+
+    public Livro buscaPorIsbn(String isbn) {
+        return livros.get(isbn);
     }
 }
