@@ -9,12 +9,12 @@ import java.util.*;
 
 public class Biblioteca {
     private Map<String, Livro> livros;
-    private Set<Usuario> usuarios;
+    private Map<String, Usuario> usuarios;
     private List<Emprestimo> emprestimos;
 
     public Biblioteca() {
         this.livros = new HashMap<>();
-        this.usuarios = new HashSet<>();
+        this.usuarios = new HashMap<>();
         this.emprestimos = new ArrayList<>();
     }
 
@@ -26,11 +26,10 @@ public class Biblioteca {
     }
 
     public boolean cadastrarUsuario(Usuario usuario) {
-        if (usuarios.contains(usuario)) {
+        if (usuario == null || usuario.getMatricula() == null) {
             return false;
         }
-        usuarios.add(usuario);
-        return true;
+        return usuarios.putIfAbsent(usuario.getMatricula(), usuario) == null;
     }
 
     public List<Livro> getLivros() {
@@ -38,7 +37,7 @@ public class Biblioteca {
     }
 
     public List<Usuario> getUsuarios() {
-        return new ArrayList<>(this.usuarios);
+        return new ArrayList<>(usuarios.values());
     }
 
     public List<Emprestimo> getEmprestimos() {
@@ -56,7 +55,7 @@ public class Biblioteca {
     }
 
     public Usuario buscarPorMatricula(String matricula) {
-        for (Usuario usuario : usuarios) {
+        for (Usuario usuario : usuarios.values()) {
             if (!usuario.getMatricula().equals(matricula)) {
                 continue;
             }
@@ -79,7 +78,7 @@ public class Biblioteca {
         if (livro == null || usuario == null) {
             return false;
         }
-        if (!livros.containsKey(livro.getIsbn()) || !usuarios.contains(usuario)) {
+        if (!livros.containsKey(livro.getIsbn()) || !usuarios.containsKey(usuario.getMatricula())) {
             return false;
         }
         if (livro.isEmprestado()) {
@@ -100,7 +99,7 @@ public class Biblioteca {
         if (livro == null || usuario == null) {
             return false;
         }
-        if (!livros.containsKey(livro.getIsbn()) || !usuarios.contains(usuario)) {
+        if (!livros.containsKey(livro.getIsbn()) || !usuarios.containsKey(usuario.getMatricula())) {
             return false;
         }
         if (!livro.isEmprestado()) {
