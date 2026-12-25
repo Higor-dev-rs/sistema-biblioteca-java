@@ -114,4 +114,10 @@ public class Biblioteca {
     public Livro buscaPorIsbn(String isbn) {
         return livros.get(isbn);
     }
+
+    public List<Livro> listaOrdenadaTitulo() {
+        List<Livro> livrosOrdenados = new ArrayList<>(getLivros());
+        livrosOrdenados.sort(Comparator.comparing(Livro::getTitulo));
+        return livrosOrdenados;
+    }
 }
